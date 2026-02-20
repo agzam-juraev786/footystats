@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootyStats | Трекер матчей</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://crests.football-data.org/PL.png">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L3 7V12C3 17.41 6.84 22.38 12 24C17.16 22.38 21 17.41 21 12V7L12 2Z" fill="#00ff85"/>
+        <circle cx="12" cy="12" r="5" fill="#111"/>
+        <path d="M12 9V15M9 12H15" stroke="#00ff85" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-text">FOOTY<span class="highlight">STATS</span></span>
+</div>
+        <div class="nav-links">
+            <div class="main-nav-wrapper">
+
+    <div class="mode-toggle">
+        <button class="mode-btn active" id="btn-live" onclick="toggleMode('live')">
+            <span class="dot"></span> LIVE
+        </button>
+        <button class="mode-btn" id="btn-sched" onclick="toggleMode('scheduled')">
+            <i class="icon-calendar">📅</i> Расписание
+        </button>
+    </div>
+
+            <nav class="league-nav">
+    <button class="league-btn active" onclick="fetchMatches('PL')" title="Premier League">
+        <img src="https://image-service.onefootball.com/transform?w=128&dpr=2&image=https://images.onefootball.com/icons/leagueColoredCompetition/128/9.png" alt="PL">
+    </button>
+    <button class="league-btn" onclick="fetchMatches('PD')" title="La Liga">
+        <img src="https://image-service.onefootball.com/transform?w=128&dpr=2&image=https://images.onefootball.com/icons/leagueColoredCompetition/128/10.png" alt="PD">
+    </button>
+    <button class="league-btn" onclick="fetchMatches('BL1')" title="Bundesliga">
+        <img src="https://image-service.onefootball.com/transform?w=128&dpr=2&image=https://images.onefootball.com/icons/leagueColoredCompetition/128/1.png" alt="BL1">
+    </button>
+    <button class="league-btn" onclick="fetchMatches('SA')" title="Serie A">
+        <img src="https://image-service.onefootball.com/transform?w=128&dpr=2&image=https://images.onefootball.com/icons/leagueColoredCompetition/128/13.png" alt="SA">
+    </button>
+    <button class="league-btn" onclick="fetchMatches('FL1')" title="Ligue 1">
+        <img src="https://image-service.onefootball.com/transform?w=128&dpr=2&image=https://images.onefootball.com/icons/leagueColoredCompetition/128/23.png" alt="FL1">
+    </button>
+</nav>
+        </div>
+    </nav>
+
+    <div class="search-container">
+    <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" placeholder="Найти команду (например, Man City)..." oninput="globalFilter()">
+    </div>
+</div>
+
+    <main class="container">
+
+
+        <div class="view-toggle">
+    <button class="view-btn active" id="view-matches" onclick="switchView('matches')">Матчи</button>
+    <button class="view-btn" id="view-table" onclick="switchView('table')">Таблица</button>
+</div>
+
+<section id="standings-container" class="standings-section" style="display: none;">
+    <div class="loader">Загрузка таблицы...</div>
+</section>
+
+        <header class="main-header">
+            <h1>Матчи на сегодня</h1>
+            <div id="current-date"></div>
+        </header>
+
+        <section id="matches-container" class="matches-grid">
+            <div class="loader">Загрузка данных...</div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
